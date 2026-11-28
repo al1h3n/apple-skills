@@ -72,6 +72,17 @@ Focused: field expands, Cancel / close appears, suggestions in the content area.
 - Pointer: hover states on every control; context menus on secondary click.
 - Popover instead of sheet for small tasks in regular width; adapts to a sheet in compact.
 
+## 7b. iPhone Duo [Apple, HIG 2026-09-09]
+
+- Two displays (outer: wider + shorter; inner: tablet-like), hinge, poses (book, tent, flat, on edge). Outer: compact width; inner: regular width. Same app, resize, never a per-pose layout.
+- **Vertical controls**: on the outer display and inner landscape, status bar, Dynamic Island, toolbar (incl. Back) and tab bar move to the **side** (trailing, aligned with the corner camera). Inner portrait keeps horizontal bars. Two apps side by side: each puts its bars on its outer edge.
+- Order on the vertical axis: top = navigation (Back / Close), then prominent (Done), then the rest in their groups; system adds a gap between former top and bottom groups. Overflow from bottom to top; set visibility priority; keep badged and frequent items longest.
+- Text-labelled buttons stay in horizontal bars: prefer symbols; give every item title + symbol.
+- Compression: navigation apps keep the tab bar (toolbar items overflow); task apps minimise the tab bar. Use the system overflow menu (ellipsis only for overflow).
+- Reserved regions: outer camera (always, grows into the island), inner camera (only when active; UI moves aside), fold (when partly folded: content leaves the centre band). Alerts, menus, sheets move off the fold automatically; grids use an even column count.
+- Arrangement views: split (H when wide, V when tall) or overlay (primary over secondary; sides when folded). Navigation containers go outside them.
+- Tab bar on Duo: 48 wide, tabs 48 × 48 (see liquid-glass `components.md`).
+
 ## 8. Safe areas, sizes
 
 - Reference canvas 402 × 874 (iPhone 17 Pro / 18 Pro); Pro Max 440 wide; iPad 11" 834 × 1210; 13" 1032 × 1376.

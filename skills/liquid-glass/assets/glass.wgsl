@@ -19,7 +19,7 @@ struct Globals {
 struct Shape {
     center_half: vec4f, // center (px), half size (px)
     params: vec4f,      // corner radius, inward shrink, stretch axis (x, y)
-    stretch: vec4f,     // scale along axis, scale across axis, corner exponent, unused
+    stretch: vec4f,     // scale along axis, scale across axis, corner exponent, motion blur (px along the axis)
     extra: vec4f,       // bevel depth (px), knob face opacity, bevel profile exponent, mask layer + 1 (0 = box)
 };
 
@@ -163,6 +163,7 @@ struct Field {
     attrs: vec3f, // bevel depth (px) and centre (px), blended as the shapes fuse
     face: f32,    // knob face opacity, blended the same way
     profile: f32, // bevel profile exponent, blended the same way
+    smear: vec2f, // motion blur along the path (px), blended the same way
     mat: Material, // material, blended the same way
 };
 
@@ -178,6 +179,7 @@ fn field_group(p: vec2f, grp: Group) -> Field {
     var attrs = vec3f(first.extra.x, first.center_half.xy);
     var face = first.extra.y;
     var profile = first.extra.z;
+    var smear = first.params.zw * first.stretch.w;
     var mat = materials[grp.info.x];
     // Same for every pixel of the quad, so the branch costs nothing; a row of equal buttons
     // skips the material loads entirely.
@@ -190,11 +192,12 @@ fn field_group(p: vec2f, grp: Group) -> Field {
         attrs = mix(attrs, vec3f(s.extra.x, s.center_half.xy), w.y);
         face = mix(face, s.extra.y, w.y);
         profile = mix(profile, s.extra.z, w.y);
+        smear = mix(smear, s.params.zw * s.stretch.w, w.y);
         if blend {
             mat = mix_material(mat, materials[grp.info.x + i], w.y);
         }
     }
-    return Field(dg, attrs, face, profile, mat);
+    return Field(dg, attrs, face, profile, smear, mat);
 }
 
 // ---------------------------------------------------------------- maths helpers
@@ -314,6 +317,20 @@ fn refract_offset(slope: f32, eta: f32) -> f32 {
     return tan(theta - asin(clamp(sin(theta) / eta, -1.0, 1.0)));
 }
 
+// `refract_offset` and its derivative with respect to eta, from one set of trigonometry:
+// dispersion moves each channel by ±Δeta along that derivative instead of tracing two more
+// rays (two atan/sin/asin/tan chains per pixel of the band). At the kit's Δeta (up to 0.05)
+// the first-order offset is within 0.25 % of the exact one over every slope.
+fn refract_offset_d(slope: f32, eta: f32) -> vec2f {
+    let theta = atan(slope);
+    let s = clamp(sin(theta) / eta, -1.0, 1.0);
+    let a = theta - asin(s);
+    let ca = cos(a);
+    // d tan(a) / d eta = sec²(a) · (s / eta) / cos(asin(s))
+    let d = (s / eta) / (max(sqrt(max(1.0 - s * s, 1e-6)), 1e-3) * max(ca * ca, 1e-4));
+    return vec2f(tan(a), d);
+}
+
 // Inner shadow in Figma's sense: present where the shape is not covered by itself
 // shifted by `offset` and grown by `grow`, blurred by `sigma`.
 fn inner_shadow(p: vec2f, grp: Group, offset: vec2f, grow: f32, sigma: f32) -> f32 {
@@ -336,7 +353,8 @@ fn fs_glass(v: Varyings) -> @location(0) vec4f {
     let glen = max(length(dg.yz), 1e-3);
     let d = dg.x / glen;
     let n = dg.yz / glen;
-    let cov = coverage(d);
+    // Motion blur: edges that face the path ramp over the distance covered while exposed.
+    let cov = coverage(d / max(1.0, abs(dot(n, field.smear))));
     let center_uv = field.attrs.yz * globals.viewport.zw;
 
     // Outside: drop shadow and the darkened hairline edge.
@@ -395,13 +413,13 @@ fn fs_glass(v: Varyings) -> @location(0) vec4f {
         let slope = bevel_slope(t, clamp(field.profile, 1.5, 8.0));
         let reach = mat.optics.x * depth;
         let disp = mat.optics.z * 0.25;
-        let off_g = reach * refract_offset(slope, ETA);
         if disp > 0.0 {
-            let off_r = reach * refract_offset(slope, ETA - disp);
-            let off_b = reach * refract_offset(slope, ETA + disp);
-            col = vec3f(frost(q - n * off_r, sigma).r, frost(q - n * off_g, sigma).g, frost(q - n * off_b, sigma).b);
+            let o = reach * refract_offset_d(slope, ETA);
+            let off_r = o.x - disp * o.y;
+            let off_b = o.x + disp * o.y;
+            col = vec3f(frost(q - n * off_r, sigma).r, frost(q - n * o.x, sigma).g, frost(q - n * off_b, sigma).b);
         } else {
-            col = frost(q - n * off_g, sigma);
+            col = frost(q - n * reach * refract_offset(slope, ETA), sigma);
         }
     } else {
         col = frost(q, sigma);

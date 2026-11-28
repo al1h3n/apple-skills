@@ -2,7 +2,7 @@
 
 [![skills.sh](https://skills.sh/b/al1h3n/apple-skills)](https://skills.sh/al1h3n/apple-skills)
 
-Three agent skills for building Apple-grade interfaces: the craft, the iPhone and iPad specifics, and the Liquid Glass material. Current as of iOS, iPadOS and macOS 27; version 26 is kept as version files, and a template is ready for 28.
+Four agent skills for building Apple-grade interfaces: the craft, the iPhone and iPad specifics, and the Liquid Glass material. Current as of iOS, iPadOS and macOS 27; version 26 is kept as version files, and a template is ready for 28.
 
 Works with [skills.sh](https://skills.sh) and agents that read skills: Claude Code, OpenCode, Cursor, Codex, Windsurf, Antigravity.
 
@@ -12,6 +12,7 @@ Works with [skills.sh](https://skills.sh) and agents that read skills: Claude Co
 |---|---|---|
 | `apple-ui` | Craft shared by every platform, plus macOS | hierarchy, typography, spacing, colour, motion principles, copy, landing pages, AI assistant UI, review checklist, Mac windows / toolbars / menus |
 | `ios` | iPhone and iPad only | choosing components, navigation structure, Dynamic Type, gestures, widgets, Lock Screen, Control Center, notifications |
+| `icon-composer` | App icons and Icon Composer | the `.icon` model, every inspector field, appearances and overrides, platform specs, HIG icon rules, 26 vs 27 finish, building an icon editor |
 | `liquid-glass` | The material | layer stacks and exact kit values, design rules, per-component glass spec, measured motion, icons, SwiftUI / UIKit / AppKit APIs, shader maths, the Liquid Rust engine and its Svelte package |
 
 They are split by responsibility: each fact lives in one file and the others link to it. `ios` expects `apple-ui` and `liquid-glass` to be installed.
@@ -52,6 +53,8 @@ skills/
     SKILL.md
     references/      components, navigation, dynamic-type, gestures-and-motion,
                      widgets-and-system, versions/26, versions/27, versions/_template
+  icon-composer/
+    SKILL.md
   liquid-glass/
     SKILL.md
     assets/          glass.wgsl, pyramid.wgsl

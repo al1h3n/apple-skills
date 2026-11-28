@@ -34,7 +34,7 @@ Tags on numbers: **[Apple]** Apple text. **[Kit]** Apple Figma kit. **[M1]…[M8
 | A component | sizes, radii, glass or not | `components.md` |
 | Motion | springs, timings | `motion.md` |
 | System moments (backdrop zoom, banner, assistant) | recipes | `effects.md` |
-| App icon | layers, finish, generator (LIGMA) | `icons.md` |
+| App icon | layers, finish, generator (LIGMA); editor fields + HIG rules in skill `icon-composer` | `icons.md` |
 | Review / "is this right?" | rules + checklists | `design-rules.md`, `anatomy.md` §10 |
 | New design, no precedent | priorities, rulings | `principles.md` |
 

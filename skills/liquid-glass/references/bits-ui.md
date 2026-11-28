@@ -93,6 +93,17 @@ layer render into its top element so they stack above every glass.
   is frosted. Offer `reduceTransparency="off"` with a word of why.
 - **The engine refracts the backdrop, not HTML.** Put the picture in `backdrop`.
 - **Hidden inputs (Kobalte).** Tests click the visible control and assert through its role.
+- **Surfaces start at `OVERLAY_LEVEL` (1000)** (`overlayLevel(level)`): a menu over a panel must sit above the panel's switch (z 11), or the switch shows through it. Custom surfaces: use `overlayLevel`, never `level + SURFACE_STEP`.
+- **No backdrop-filter on a child of a clipped or fading element**: Chrome drops it until the parent's clip-path/opacity is gone (the frost "arrives late"), and it cuts a backdrop-filter by neither clip-path nor mask. Put the frost on the clipped element itself, or build shapes from unclipped boxes.
+- **Corners**: every rounded glass gets `data-lg-shape="rounded"` and `corner-shape: superellipse(1.6)` on itself and its pseudo-elements; capsules keep round ends. Any CSS layer on glass then has the engine's corner.
+- **Clear glass never flips its labels**: over a bright backdrop it dims (`--lg-dim`, up to 35 %, `clearDim`). `adaptToContent={false}` puts every label in the scheme's colour instead.
+- **Dim the backdrop, not the page**: `layer.dimBackdrop(amount)` (context menu); a DOM scrim sits over the engine canvas and dims the glass too.
+- **Slider overdrag**: track thins and stretches, `--lg-overdrag` (px) on the slider; `start` / `end` snippets (Solid: elements) are end glyphs that get knocked aside. Tab bars squeeze by `--lg-sel-lens`.
+- **Neighbours make room**: a held selection lens pushes the items it overlaps aside (`--lg-push`, px, on each `[data-lg-item]`; at most 8 px, only while held). Custom item styles keep `translate` free for it.
+- **Glass in 3D or over the page's own content** (a phone turned in 3D, an app screen over posters): wrap it in a `provideLayer(undefined)` scope so CSS draws it; the engine canvas is flat and under the DOM.
+- **Calendar**: hold a day and slide; the selection follows (`dayAt(grid, x, y)` in the core) and lands on release. Keyboard picks with Enter as before.
+- **Clear labels**: inside a layer at transparency `clear`, or on `kind: 'clear'`, secondary and tertiary labels become the label colour at 85 % / 60 % (vibrancy) and white labels get a soft shadow; accent glyphs that must read (calendar arrows) take the label colour.
+- **Leaving surfaces**: content fades out ahead of the lensed glass (gone at 40 % presence), so nothing lingers on bare backdrop. A menu growing from its button takes its own face during the morph (engine), never the button's for a dwell.
 
 ## Testing
 

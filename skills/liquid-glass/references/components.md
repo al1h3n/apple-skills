@@ -158,3 +158,18 @@ see the window. Glass inside an opaque window is CSS too, for the same reason.
 | Control Center tiles | appear together, soft → sharp 0.2 s; dismiss in place 0.18 s | [M8] |
 | Tinted action | appears only when usable, rises 8 pt; label by contrast | [M8] |
 | Dial | chips → arc 0.15 s; value updates in place | [M8] |
+
+## 10. Round 2, measured 2026-11-23 [M10–M16]
+
+| Component | Behaviour | Source |
+|---|---|---|
+| Slider overdrag (iPadOS / macOS 27 Liquid Glass setting) | knob = clear lens while held, fill visible through it. Past an end the **track thins** (≈ 6 → 2 pt) and stretches toward the finger like rubber; the **end glyph is bumped** outward and tilts a few degrees, springs back on release (spring ≈ 0.3 s, no wobble). Stretch side follows value: near max stretches right, near min left. Lens lags the finger slightly at the end | [M10] iPad slider, [M11] Mac slider |
+| Neighbours of a moving control | anything next to a knob / selection (end icons, value label, adjacent capsule) gets a small displaced-and-return impulse when the control reaches it: "hit" feel, ≤ 4 pt, settle ≈ 0.25 s | [M10] |
+| Tab bar drag (App Store 27) | selection lens is taller than the bar while dragged (overhangs top and bottom ≈ 4 pt); the **bar squeezes vertically** ≈ 4–6 % under it and the content under the bar bends with it; lens slides with the finger, label/glyph under the lens tinted accent; on release lens shrinks into the selection capsule (0.25 s) | [M12] |
+| Tab bar + search | search = separate glass circle trailing; on scroll the tab bar can minimise to the selected tab; the circle stays | [M13] Apple TV app |
+| Toolbar → split button (Photos, 18 → 26 clip) | capsule toolbar of N items; one item **detaches by liquid split** (neck stretches, snaps) and travels to its own circle below / beside; rejoins by the reverse merge. Items in the remaining capsule re-space in the same frames | [M14] |
+| Detail page over media (Apple TV app) | hero full-bleed under the status bar; back = glass circle top-leading; primary action = glass capsule (sparkle + label + up/down chevrons) + "⋯" circle; glass takes the hue of the art; on scroll title collapses to a two-line centred nav title, "⋯" moves to the top bar, top edge gets a soft dark (on dark) / light (on light) **scroll edge**, never a hard bar | [M13] |
+| Navigation zoom (poster → detail) | detail grows out of the tapped tile (corners from tile radius to display radius), list stays full size behind, no dim; back swipe shrinks it into the tile with the page live inside | [M13] |
+| Segmented control on media | selection = lighter translucent capsule, labels white; whole control very low contrast glass | [M13] |
+| Shortcut "choose from list" / prompt panel (iOS 27) | big Regular panel drops from the Dynamic Island area; rows with check circles; bottom pair: Cancel = glass capsule, Done = tinted accent capsule, both ≈ 64 tall full-width halves; panel materialises blurred → sharp | [M15] |
+| Visual Intelligence selection (macOS 27) | outside dimmed (≈ 45 % black, slight zoom-out of the desktop); inside untouched; hairline white edge with small white handles mid-edge; action pills (Ask Siri, Image Search) = light glass left of the selection; answer = dark panel, black top → clear bottom ramp, user bubble glass | [M16] |

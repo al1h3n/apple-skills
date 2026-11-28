@@ -39,6 +39,8 @@ Basis of `anatomy.md`, `components.md`, `versions/26.md`, `versions/27.md`.
 
 Every frame extracted; motion events found by frame-difference energy; edges tracked per frame; curves fitted (exponential τ, spring duration/bounce).
 
+Round 2 (2026-11-23, contact sheets + crops, timing ±1 sheet step): [M10] iPadOS 27 Liquid Glass slider, [M11] macOS 27 Liquid Glass slider, [M12] App Store / Instagram tab bars, [M13] Apple TV app (detail page, zoom navigation, scroll edge), [M14] Photos toolbar 18 → 26 split, [M15] Shortcuts panels from the island, [M16] macOS 27 Visual Intelligence, [M17] iOS 27 Control Center, [M18] Control Center Home page. Plus HIG full crawl (173 pages, 2026-11-23): 2026 changes in app icons, scroll views, tab bars, search fields, sidebars, menus, sheets, layout, gestures, pointing devices, Siri, snippets, widgets, iPhone Duo (new).
+
 | # | Recording | Compares | Gives |
 |---|---|---|---|
 | M1 | background effect and zoom, 822 frames | iOS 27.2 vs 27.3 beta | backdrop layers on app close/open |

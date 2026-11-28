@@ -108,6 +108,10 @@ Share sheet: same. First content appears directly above the button, small, rises
 - **Dismiss**: tiles stay in place and dematerialize (face first, rim last), 0.18 s. Home sharp at 0.28 s.
 - **Edit**: "−" badge top-left, resize grip bottom-right. Resize follows the finger directly (circle → capsule). Displaced neighbour waits 0.6 s (two shapes overlap, lower visible through upper), then moves in ≤ 80 ms. Dragged control: lift 8–10 %, more translucent, tinted by what is under it. No stretch.
 - Tiles: Clear glass over the blurred, dimmed Home. State colour only in small icon circles (orange, blue) or white circle + dark glyph. Inactive = grey glyph, no fill.
+- Layout iOS 27 [M17]: 4-column grid of 62 pt circles (Wi-Fi, Bluetooth, rotation, silent), active = white circle + accent glyph; two tall capsule sliders (brightness, volume) 2 × 2 cells, white fill rising from bottom, glyph at bottom; capsule modules (Focus, Home scenes) 2 wide; page rail on the trailing edge (heart, home, music, signal glyphs + dots); "+" top-leading and power top-trailing in edit mode.
+- Long press a circle (Wi-Fi) [M17]: the circle **brightens (white bloom, scale ≈ 1.08)** under the finger, then becomes a menu of networks: one shape growing from the circle, rows inside from frame 1, neighbours stay. Release outside closes back into the circle.
+- Expanded slider (brightness) [M17]: capsule grows to a large centre capsule (≈ 140 × 360), background dims more; bottom row of three circles (Dark Mode, Night Shift, True Tone) with captions fades in after the grow.
+- Home page [M18]: accessory pills (icon circle + two-line label) in a 2-column grid; tapping toggles the icon circle colour (yellow / orange) in place; "Home" header pill on top.
 
 ## 7. Camera and Photos [M8]
 

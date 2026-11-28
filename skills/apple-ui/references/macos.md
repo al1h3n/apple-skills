@@ -44,6 +44,8 @@ Floating panels are frostier than on iOS (25 vs 16): they sit over dense windows
 - Header rows Bold 13 secondary. Separators hairline burn, inset.
 - Every command in the menu bar; toolbar and context menus repeat a subset. Keyboard shortcut for every frequent command.
 - Menu from a toolbar button grows out of that button (one shape).
+- **Icons in menus, 27** [Apple, HIG 2026-06-08; screenshots]: sparingly and with purpose (key actions, locations, devices, visual concepts like rotate, user content). All items of a group or none. macOS 26 put an icon on every row; 27 drops them from plain commands (New, Open, Close, Save, Rename…) and keeps them for Share, Insert from iPhone, Page Setup, Print. Separators lighter than 26. Highlight capsule stays inside the menu padding and never covers a separator.
+- Touch input on Mac [Apple, HIG 2026-10-28]: controls hidden until hover must also reveal on touch; hit targets ≥ 28 pt for touch-first areas.
 
 ## 6. Controls that differ from iOS
 
