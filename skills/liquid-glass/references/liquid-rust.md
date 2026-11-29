@@ -202,6 +202,18 @@ stays in step.
 - **Search bar into results:** `expand_from` / `collapse_into`; clip results to `content_of`.
 - **Figma design:** Refraction/100, Depth, Dispersion/100, Frost, Splay/100, Light % →
   `Material`; fills → `Tone`; shadows → `Shadow`, `edge`, `rim`.
+- **A preset, changed a little:** `Material { frost: 16.0, depth: 10.0, profile: 4.0, ..Material::clear() }`.
+  The web takes the same fields as `tuning` (`thinRim`, `flat`, `deep`, `loupe`, or values; camelCase
+  `rimShade`), clamped at the wasm boundary (`web/src/options.rs` `tuned`); `setMaterialTuned` changes
+  it later. Don't draw your own bevel or rim around engine glass in the host (`bugs.md` §1).
+
+## Known bugs and how not to ship them
+
+`bugs.md`: two corners on a fill over glass (the engine's corner is Figma-smoothed, CSS
+`corner-shape` can't match it — clip to `--lg-outline`), Clear's wide band under an opaque fill
+(`thinRim`), unfrosted Clear under text, lens rings on small controls, swollen glass leaving its
+fill behind, `backdrop-filter` voided by an unset variable, clip-path eating hit areas, restyled
+kit components, tips sized short by rounding. Each with why, the fix and a pixel check.
 
 ## Numbers
 

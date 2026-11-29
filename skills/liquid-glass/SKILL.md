@@ -26,7 +26,7 @@ Tags on numbers: **[Apple]** Apple text. **[Kit]** Apple Figma kit. **[M1]…[M8
 | Building | Do | Read |
 |---|---|---|
 | Native Apple app | system API. Never hand-roll shaders there | `native-apple.md` |
-| Svelte or SolidJS web app | `bits-ui-liquid-glass` / `solid-liquid-glass` (engine + CSS renderer, same components) | `bits-ui.md` |
+| Svelte or SolidJS web app | `bits-ui-liquid-glass` / `solid-liquid-glass` (engine + CSS renderer, same components) | `bits-ui.md`, then `components-web.md` for each component |
 | Other web | `liquid-rust-web`: `createLayer` + `glass`, or the engine alone | `webgpu.md` |
 | Rust, any GPU / UI stack | Liquid Rust crate | `liquid-rust.md` |
 | Other engine (Unity, Godot, Metal, GL) | port `assets/glass.wgsl` | `shader-math.md` |
@@ -35,10 +35,14 @@ Tags on numbers: **[Apple]** Apple text. **[Kit]** Apple Figma kit. **[M1]…[M8
 | Motion | springs, timings | `motion.md` |
 | System moments (backdrop zoom, banner, assistant) | recipes | `effects.md` |
 | App icon | layers, finish, generator (LIGMA); editor fields + HIG rules in skill `icon-composer` | `icons.md` |
-| Review / "is this right?" | rules + checklists | `design-rules.md`, `anatomy.md` §10 |
+| Review / "is this right?" | rules + checklists | `design-rules.md`, `anatomy.md` §10, `bugs.md` |
+| A switch, slider, menu… on the web | the component exactly as the showcase writes it | `components-web.md` |
+| Something looks off (two corners, no blur, a ring, a sliver) | known bugs, causes, checks | `bugs.md` |
 | New design, no precedent | priorities, rulings | `principles.md` |
 
-Always read `design-rules.md` before choosing colours or stacking glass.
+Always read `design-rules.md` before choosing colours or stacking glass. On the web, read `bugs.md`
+"Before you start" before writing CSS near glass, and use every component as `components-web.md`
+writes it: default look, same props, no look of your own.
 
 ## Priority
 
@@ -58,6 +62,9 @@ Always read `design-rules.md` before choosing colours or stacking glass.
 One lens for everything. Size changes frost + tone, never refraction. Shadow: controls 2 % (edge = hairline), panels 25 % blur 48.
 
 User setting: transparency slider, ultra clear → fully tinted. Expose one 0…1 knob in custom renderers.
+
+On the web, change a preset with `tuning` (named `tunings`: `thinRim`, `flat`, `deep`, `loupe`, or your
+own values over the kind's), never with CSS effects of your own over the glass (`bits-ui.md` "Tuning").
 
 ## Non-negotiables
 
@@ -113,7 +120,9 @@ Engine and web quick starts: `liquid-rust.md`, `bits-ui.md`, `webgpu.md`.
 | `references/shader-math.md` | full algorithm, calibration, bug table |
 | `references/webgpu.md` | browser paths, backdrop capture, HTML-in-Canvas, CSS renderer |
 | `references/liquid-rust.md` | engine API, kit components, recipes |
-| `references/bits-ui.md` | Svelte and SolidJS kits over Bits UI and Kobalte |
+| `references/bits-ui.md` | Svelte and SolidJS kits over Bits UI and Kobalte, tuning |
+| `references/components-web.md` | all 44 showcase components: Svelte code, props, notes |
+| `references/bugs.md` | bugs shipped with the engine and kits, why, the fix, how to check before "fixed" |
 | `references/sources.md` | what each claim rests on |
 | `assets/glass.wgsl`, `assets/pyramid.wgsl` | tested shaders, synced with the engine |
 

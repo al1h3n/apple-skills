@@ -175,6 +175,9 @@ them, so both kits share one stylesheet. Keep content mounted through a closing 
   resolve its portal yet, or it lands in `<body>` and is placed against the browser window,
   outside the layer (an alert pinned to the page's corner). Render the portal once
   `layer.top` exists.
+- **A CSS layer on engine glass** (a fill, a fade): clip it to `var(--lg-outline)`, the engine's exact
+  outline that `glass()` writes on the element; `corner-shape` alone leaves a sliver (`bugs.md` §1.1).
+  Change the material with the `tuning` option (`bits-ui.md` "Tuning"), never with CSS of your own.
 - **Continuous corners in CSS.** `corner-shape: superellipse(1.6)` (Chrome 139+, inside
   `@supports`) on every rounded rectangle of the page (windows, sheets, cards, rows, icon
   tiles) so DOM outlines match the engine's squircle glass; never on capsules or circles.

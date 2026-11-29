@@ -73,6 +73,27 @@ Engine when WebGPU and a device exist; the CSS renderer otherwise (`layer.failur
 | Control Center | `ControlModule` (`size` small / wide / large, `tint`) |
 | Mac window | `Window` (`toolbar` snippet), `WindowControls`; `genie(window, dockIconRect, 'in' / 'out')` minimizes into the Dock |
 
+## Every component
+
+`components-web.md` has each one exactly as the showcase writes it (code, props, notes). Use them as
+written: the default look is Apple's; a look of your own is the first cause in `bugs.md`.
+
+## Tuning, not your own effect
+
+Change a kind's look with `tuning` (on `Glass`, `Widget`, the `glass` attachment, `GlassOptions`
+in `liquid-rust-web`): a named preset from `tunings` — `thinRim` (glass under a near-opaque fill,
+e.g. Siri's black panel), `flat` (frost only), `deep` (hero lens), `loupe` (magnifier) — or your
+own `MaterialTuning` (`refraction`, `depth`, `dispersion`, `frost`, `splay`, `specular`, `rim`,
+`rimShade`, `hairline`, `edge`, `dim`, `magnify`, `profile`; Figma units, engine-clamped), spread
+over a preset: `tuning: { ...tunings.thinRim, frost: 16 }`. The kinds' own values: `glassKinds`.
+**Never paint a second blur, rim, inset shadow or bevel in CSS over engine glass**: it draws a
+second outline with a tighter corner. Keep an app's choices in one `looks` module, use them by name.
+
+```svelte
+<Glass kind="clear" tuning="thinRim">…</Glass>
+<div {@attach glass(useLayer(), () => ({ kind: 'clear', tuning: { ...tunings.thinRim, frost: 16 } }))}>…</div>
+```
+
 ## Building your own
 
 Svelte: `{@attach glass(useLayer(), () => ({ kind: 'control', role: 'control' }))}`;
@@ -95,7 +116,7 @@ layer render into its top element so they stack above every glass.
 - **Hidden inputs (Kobalte).** Tests click the visible control and assert through its role.
 - **Surfaces start at `OVERLAY_LEVEL` (1000)** (`overlayLevel(level)`): a menu over a panel must sit above the panel's switch (z 11), or the switch shows through it. Custom surfaces: use `overlayLevel`, never `level + SURFACE_STEP`.
 - **No backdrop-filter on a child of a clipped or fading element**: Chrome drops it until the parent's clip-path/opacity is gone (the frost "arrives late"), and it cuts a backdrop-filter by neither clip-path nor mask. Put the frost on the clipped element itself, or build shapes from unclipped boxes.
-- **Corners**: every rounded glass gets `data-lg-shape="rounded"` and `corner-shape: superellipse(1.6)` on itself and its pseudo-elements; capsules keep round ends. Any CSS layer on glass then has the engine's corner.
+- **Corners**: every rounded glass gets `data-lg-shape="rounded"` and `corner-shape: superellipse(1.6)` on itself and its pseudo-elements; capsules keep round ends. That only approximates the engine's corner, so engine glass also gets its exact outline as `--lg-outline: path(…)` and its `::before` is clipped to it: paint fills on glass in `::before` (never `::after`, where controls keep their 44 pt hit area). Elsewhere, `clip-path: var(--lg-outline)`. `bugs.md` §1.1.
 - **Clear glass never flips its labels**: over a bright backdrop it dims (`--lg-dim`, up to 35 %, `clearDim`). `adaptToContent={false}` puts every label in the scheme's colour instead.
 - **Dim the backdrop, not the page**: `layer.dimBackdrop(amount)` (context menu); a DOM scrim sits over the engine canvas and dims the glass too.
 - **Slider overdrag**: track thins and stretches, `--lg-overdrag` (px) on the slider; `start` / `end` snippets (Solid: elements) are end glyphs that get knocked aside. Tab bars squeeze by `--lg-sel-lens`.
